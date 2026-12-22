@@ -1,0 +1,19 @@
+name: PowerShell checks
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Parse PowerShell and test pure planning logic
+        shell: powershell
+        run: .\tests\Test-AuditCore.ps1

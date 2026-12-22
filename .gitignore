@@ -1,0 +1,17 @@
+# Mailbox exports and reports: never publish these.
+*.csv
+*.msg
+*.eml
+*.pst
+*.ost
+*.log
+OutlookDuplicateAudit-*/
+OutlookDuplicates-*/
+OutlookVerify-*/
+report/
+reports/
+output/
+temp/
+*.zip
+.DS_Store
+Thumbs.db
