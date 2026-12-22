@@ -6,7 +6,7 @@
 - After cleanup in the same cycle, wait for the journal-predicted remaining IDs; defer instead of moving unexpected reappearing copies. Avoid content/attachment reads when the current count already disagrees.
 - Compare the settled identities with the subsequent audit, recheck after equivalent search, and require stable emptiness for folders just emptied by exception moves. All live fingerprint, ledger and numeric consent checks remain.
 - Skip equivalent search on incomplete folder audits, stabilize the final read-only audit, and label partial totals clearly.
-- Add regression cases for changing counts, equal counts with changed IDs, failed reads, bounded retries and persistent unexpected IDs. A live 0.4.1 run confirmed independent moves and cleanups while deferring protected candidates; new settling behavior requires a Windows integration run.
+- Add regression cases for changing counts, equal counts with changed IDs, failed reads, bounded retries and persistent unexpected IDs. A live 0.4.1 run confirmed independent moves and cleanups while deferring protected candidates; all 383 automated checks passed on Windows in GitHub Actions; new settling behavior still requires live Outlook integration testing.
 
 ## 0.4.1
 

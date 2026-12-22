@@ -1,5 +1,7 @@
 # Outlook Duplicate Auditor
 
+[![PowerShell checks](https://github.com/Atisba/Outlook-Duplicate-Auditor/actions/workflows/ci.yml/badge.svg)](https://github.com/Atisba/Outlook-Duplicate-Auditor/actions/workflows/ci.yml)
+
 **Version 0.4.2** · a local email duplicate utility for classic Outlook on Windows.
 
 Discover duplicate candidates, compare message content and SHA-256 attachment fingerprints, and move verified extra copies into quarantine. Each ordinary duplicate group keeps a verified copy in its original folder. No permanent deletion or Trash purge.
@@ -114,7 +116,7 @@ The fingerprint compares selected message metadata, text, HTML and ordinary atta
 
 ## Testing
 
-The previous 0.4.0-beta build passed 281 automated checks and was exercised against a real mailbox through discovery, quarantine, cleanup, exception handling and post-cleanup audit. Version 0.4.0 passed all 350 automated checks on Windows, but the live workflow exposed an overly broad pending-operation block. Version 0.4.1 restricts that block to affected groups and adds regression tests. A live 0.4.1 run moved and cleaned independent copies and deferred protected candidates, but Outlook exposed changing quarantine counts after cleanup. Version 0.4.2 adds bounded identity settling before finalization. Run the new checks on Windows/classic Outlook with a backed-up or disposable mailbox before relying on it.
+The previous 0.4.0-beta build passed 281 automated checks and was exercised against a real mailbox through discovery, quarantine, cleanup, exception handling and post-cleanup audit. Version 0.4.0 passed all 350 automated checks on Windows, but the live workflow exposed an overly broad pending-operation block. Version 0.4.1 restricts that block to affected groups and adds regression tests. A live 0.4.1 run moved and cleaned independent copies and deferred protected candidates, but Outlook exposed changing quarantine counts after cleanup. Version 0.4.2 adds bounded identity settling before finalization. [All 383 automated checks passed on Windows in GitHub Actions](https://github.com/Atisba/Outlook-Duplicate-Auditor/actions/runs/51166892722). The new settling behavior still requires live integration testing in classic Outlook with a backed-up or disposable mailbox.
 
 ```powershell
 powershell.exe -NoProfile -File .\tests\Test-AuditCore.ps1
